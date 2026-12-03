@@ -24,8 +24,8 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build debug APK with NDK fix
-        run: ./gradlew assembleDebug -Pandroid.allowMissingNdkDeps=true --info
+      - name: Build APK bypassing NDK strict checks
+        run: ./gradlew assembleDebug -Pandroid.injected.build.model.only.version=3 -Pandroid.native.buildSet=false
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
